@@ -1,0 +1,174 @@
+.root {
+    -fx-font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+}
+
+.top-wrap {
+    -fx-background-color: linear-gradient(to right, #ffffff, #f8fbff);
+    -fx-background-radius: 10;
+    -fx-border-color: #bfdbfe;
+    -fx-border-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+
+.page-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.section-caption {
+    -fx-padding: 2 0 0 0;
+}
+
+.panel-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1d26;
+}
+
+.field-label {
+    -fx-text-fill: #5c6370;
+}
+
+.summary-label {
+    -fx-text-fill: #6b7280;
+}
+
+.summary-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.summary-value.income {
+    -fx-text-fill: #059669;
+}
+
+.summary-value.expense {
+    -fx-text-fill: #dc2626;
+}
+
+.summary-value.balance {
+    -fx-text-fill: #2563eb;
+}
+
+.panel-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10;
+}
+
+.button {
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-font-weight: 600;
+}
+
+.button.primary {
+    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
+    -fx-text-fill: white;
+}
+
+.button.primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.button.secondary {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1e3a8a;
+}
+
+.button.secondary:hover {
+    -fx-background-color: #bfdbfe;
+}
+
+.button.danger {
+    -fx-background-color: #fecaca;
+    -fx-text-fill: #7f1d1d;
+}
+
+.button.danger:hover {
+    -fx-background-color: #fca5a5;
+}
+
+.toggle-pill {
+    -fx-background-radius: 20;
+    -fx-padding: 6 14 6 14;
+}
+
+.toggle-pill:selected {
+    -fx-background-color: linear-gradient(to bottom, #34d399, #10b981);
+    -fx-text-fill: white;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 8;
+    -fx-padding: 2;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #dbeafe, #eff6ff);
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fcfdff;
+}
+
+.table-row-cell:even {
+    -fx-background-color: #f8fbff;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #bfdbfe;
+}
+
+.combo-box-base, .date-picker, .text-area, .spinner {
+    -fx-background-radius: 6;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-color: #ffffff;
+}
+
+.combo-box-base:focused, .date-picker:focused, .text-area:focused, .spinner:focused {
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.2), 6, 0, 0, 0);
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: #bfdbfe;
+    -fx-padding: 0 1 0 1;
+}
+
+.insight-card {
+    -fx-background-color: linear-gradient(to bottom right, #eef2ff, #dcfce7);
+    -fx-background-radius: 8;
+    -fx-border-color: #bfdbfe;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+
+.insight-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a8a;
+    -fx-padding: 0 0 4 0;
+}
+
+.insight-card .list-view {
+    -fx-background-color: rgba(255,255,255,0.88);
+    -fx-background-radius: 8;
+    -fx-border-color: #bfdbfe;
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+}
+
+.insight-card .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1f2937;
+    -fx-padding: 6 8 6 8;
+}

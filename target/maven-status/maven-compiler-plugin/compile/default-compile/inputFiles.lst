@@ -1,0 +1,12 @@
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/DatabasePaths.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/KakeiboApp.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/MainController.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/db/KakeiboDataSource.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/db/Schema.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/model/Category.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/model/LedgerAccount.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/model/LedgerEntry.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/model/LedgerType.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/repo/CategoryRepository.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/repo/LedgerRepository.java
+/Users/tamutomo/Documents/家計簿/kakeibo-app/src/main/java/com/kakeibo/service/LedgerService.java

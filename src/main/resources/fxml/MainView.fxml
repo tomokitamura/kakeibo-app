@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kakeibo.MainController">
+    <top>
+        <VBox spacing="8" styleClass="top-wrap">
+            <MenuBar>
+                <Menu text="ファイル">
+                    <MenuItem fx:id="menuExportCsv" text="CSV書き出し"/>
+                    <MenuItem fx:id="menuImportCsv" text="CSV取り込み"/>
+                    <MenuItem fx:id="menuImportExcelLike" text="Excel互換TSV取り込み"/>
+                </Menu>
+                <Menu text="表示">
+                    <MenuItem fx:id="menuRefresh" text="再読み込み"/>
+                </Menu>
+                <Menu text="設定">
+                    <MenuItem fx:id="menuApplyRecurring" text="定期取引を当月へ反映"/>
+                </Menu>
+            </MenuBar>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="家計簿ダッシュボード" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="表示月" styleClass="field-label"/>
+                <ComboBox fx:id="monthCombo" prefWidth="180"/>
+            </HBox>
+            <GridPane hgap="18" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="月間収入" styleClass="summary-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="summaryIncome" text="-" styleClass="summary-value income" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="月間支出" styleClass="summary-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <Label fx:id="summaryExpense" text="-" styleClass="summary-value expense" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                <Label text="収支" styleClass="summary-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label fx:id="summaryBalance" text="-" styleClass="summary-value balance" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <tabs>
+                <Tab text="ダッシュボード">
+                    <SplitPane dividerPositions="0.58">
+                        <VBox spacing="8" styleClass="panel-card">
+                            <padding><Insets top="10" right="12" bottom="12" left="12"/></padding>
+                            <Label text="口座・決済別（当月）" styleClass="panel-title"/>
+                            <TableView fx:id="accountSummaryTable" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="accColName" text="口座・決済"/>
+                                    <TableColumn fx:id="accColIncome" text="入金"/>
+                                    <TableColumn fx:id="accColExpense" text="支出"/>
+                                    <TableColumn fx:id="accColNet" text="差引"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                        <VBox spacing="8" styleClass="panel-card">
+                            <padding><Insets top="10" right="12" bottom="12" left="12"/></padding>
+                            <Label text="当月の支出トップカテゴリ" styleClass="panel-title"/>
+                            <ListView fx:id="topExpenseList" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </SplitPane>
+                </Tab>
+
+                <Tab text="取引管理">
+                    <BorderPane>
+                        <top>
+                            <VBox spacing="8" styleClass="panel-card">
+                                <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+                                <Label text="新規取引" styleClass="panel-title"/>
+                                <GridPane hgap="8" vgap="8">
+                                    <columnConstraints><ColumnConstraints minWidth="90"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                                    <Label text="日付" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+                                    <DatePicker fx:id="datePicker" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    <Label text="カテゴリ" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+                                    <ComboBox fx:id="categoryCombo" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <Label text="口座・決済" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+                                    <ComboBox fx:id="accountCombo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                    <Label text="種別" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+                                    <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                        <ToggleButton fx:id="toggleExpense" text="支出"/>
+                                        <ToggleButton fx:id="toggleIncome" text="収入"/>
+                                    </HBox>
+                                    <Label text="金額" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="field-label"/>
+                                    <TextField fx:id="amountField" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                    <Label text="タグ" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="field-label"/>
+                                    <TextField fx:id="tagsField" promptText="例: 旅行,仕事" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                                    <Label text="メモ" GridPane.columnIndex="0" GridPane.rowIndex="6" styleClass="field-label"/>
+                                    <TextArea fx:id="memoArea" prefRowCount="2" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                                </GridPane>
+                                <HBox spacing="8">
+                                    <Button fx:id="addButton" text="追加" styleClass="primary"/>
+                                </HBox>
+                            </VBox>
+                        </top>
+                        <center>
+                            <VBox spacing="8" styleClass="panel-card">
+                                <padding><Insets top="10" right="12" bottom="12" left="12"/></padding>
+                                <Label text="検索・フィルタ" styleClass="panel-title"/>
+                                <GridPane hgap="8" vgap="8">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="80"/>
+                                        <ColumnConstraints minWidth="150" hgrow="ALWAYS"/>
+                                        <ColumnConstraints minWidth="80"/>
+                                        <ColumnConstraints minWidth="150" hgrow="ALWAYS"/>
+                                    </columnConstraints>
+                                    <Label text="期間From" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+                                    <DatePicker fx:id="filterFromDate" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    <Label text="期間To" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="field-label"/>
+                                    <DatePicker fx:id="filterToDate" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                                    <Label text="カテゴリ" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+                                    <ComboBox fx:id="filterCategoryCombo" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    <Label text="口座" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="field-label"/>
+                                    <ComboBox fx:id="filterAccountCombo" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                                    <Label text="種別" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+                                    <ComboBox fx:id="filterTypeCombo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                    <Label text="金額帯" GridPane.columnIndex="2" GridPane.rowIndex="2" styleClass="field-label"/>
+                                    <HBox spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                                        <TextField fx:id="filterMinAmount" promptText="最小"/>
+                                        <TextField fx:id="filterMaxAmount" promptText="最大"/>
+                                    </HBox>
+                                    <Label text="メモ" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+                                    <TextField fx:id="filterMemo" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                    <Label text="タグ" GridPane.columnIndex="2" GridPane.rowIndex="3" styleClass="field-label"/>
+                                    <TextField fx:id="filterTag" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+                                </GridPane>
+                                <HBox spacing="8">
+                                    <Button fx:id="applyFilterButton" text="検索" styleClass="secondary"/>
+                                    <Button fx:id="resetFilterButton" text="リセット" styleClass="secondary"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button fx:id="deleteButton" text="削除" styleClass="danger" disable="true"/>
+                                </HBox>
+                                <TableView fx:id="entryTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colDate" text="日付"/>
+                                        <TableColumn fx:id="colAccount" text="口座"/>
+                                        <TableColumn fx:id="colCategory" text="カテゴリ"/>
+                                        <TableColumn fx:id="colType" text="種別"/>
+                                        <TableColumn fx:id="colAmount" text="金額"/>
+                                        <TableColumn fx:id="colTags" text="タグ"/>
+                                        <TableColumn fx:id="colMemo" text="メモ"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <Tab text="予算管理">
+                    <HBox spacing="10" styleClass="panel-card">
+                        <padding><Insets top="10" right="12" bottom="12" left="12"/></padding>
+                        <VBox spacing="8" prefWidth="320">
+                            <Label text="月次予算" styleClass="panel-title"/>
+                            <TextField fx:id="monthBudgetField" promptText="月間予算（円）"/>
+                            <Button fx:id="saveMonthBudgetButton" text="月次予算を保存" styleClass="primary"/>
+                            <Separator/>
+                            <Label text="カテゴリ予算" styleClass="panel-title"/>
+                            <ComboBox fx:id="budgetCategoryCombo"/>
+                            <TextField fx:id="categoryBudgetField" promptText="カテゴリ予算（円）"/>
+                            <Button fx:id="saveCategoryBudgetButton" text="カテゴリ予算を保存" styleClass="primary"/>
+                        </VBox>
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="予算使用状況" styleClass="panel-title"/>
+                            <ListView fx:id="budgetStatusList" VBox.vgrow="ALWAYS"/>
+                            <Label text="超過アラート" styleClass="panel-title"/>
+                            <ListView fx:id="budgetAlertList" prefHeight="140"/>
+                        </VBox>
+                    </HBox>
+                </Tab>
+
+                <Tab text="定期取引">
+                    <HBox spacing="10" styleClass="panel-card">
+                        <padding><Insets top="10" right="12" bottom="12" left="12"/></padding>
+                        <VBox spacing="8" prefWidth="340">
+                            <Label text="定期取引ルールを追加" styleClass="panel-title"/>
+                            <TextField fx:id="recurringTitleField" promptText="タイトル（例: 家賃）"/>
+                            <ComboBox fx:id="recurringCategoryCombo"/>
+                            <ComboBox fx:id="recurringAccountCombo"/>
+                            <ComboBox fx:id="recurringTypeCombo"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="毎月" styleClass="field-label"/>
+                                <Spinner fx:id="recurringDaySpinner"/>
+                                <Label text="日" styleClass="field-label"/>
+                            </HBox>
+                            <TextField fx:id="recurringAmountField" promptText="金額（円）"/>
+                            <TextField fx:id="recurringMemoField" promptText="メモ"/>
+                            <Button fx:id="addRecurringButton" text="定期取引を追加" styleClass="primary"/>
+                            <Button fx:id="applyRecurringButton" text="表示月に定期取引を反映" styleClass="secondary"/>
+                        </VBox>
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="定期取引ルール一覧" styleClass="panel-title"/>
+                            <ListView fx:id="recurringList" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </HBox>
+                </Tab>
+
+                <Tab text="グラフ">
+                    <VBox spacing="10" styleClass="panel-card">
+                        <padding><Insets top="10" right="12" bottom="12" left="12"/></padding>
+                        <Label text="推移・構成比・口座別収支" styleClass="panel-title"/>
+                        <LineChart fx:id="lineIncomeExpenseChart" createSymbols="false" animated="false" VBox.vgrow="ALWAYS">
+                            <xAxis><CategoryAxis/></xAxis>
+                            <yAxis><NumberAxis/></yAxis>
+                        </LineChart>
+                        <HBox spacing="10" VBox.vgrow="ALWAYS">
+                            <PieChart fx:id="categoryPieChart" HBox.hgrow="ALWAYS"/>
+                            <BarChart fx:id="accountBarChart" animated="false" HBox.hgrow="ALWAYS">
+                                <xAxis><CategoryAxis/></xAxis>
+                                <yAxis><NumberAxis/></yAxis>
+                            </BarChart>
+                        </HBox>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
